@@ -87,7 +87,7 @@ def synth(k, style, speed, pitch, text, path, tmp):
         pistes = []
         for i, st in enumerate(style):
             a, sr = k.create(text, voice=st, speed=speed * (0.95 + 0.05 * i), lang="fr-fr")
-            pistes.append(np.concatenate([np.zeros(int(sr * 0.12 * i)), a]))
+            pistes.append(np.concatenate([np.zeros(int(sr * 0.06 * i)), a]))
         audio = np.zeros(max(len(x) for x in pistes))
         for x in pistes:
             audio[:len(x)] += x / len(pistes) * 1.6
@@ -185,7 +185,10 @@ def main():
     title, ep, outro = TITLE[lang]
     intro_s, outro_s = (2.0 if INTRO else 0.0), 2.5
     clips, durs = [], []
-    for idx, (who, img, cx, eff, fr, ln) in enumerate(LINES):
+    for idx, line in enumerate(LINES):
+        who, img, cx, eff, fr, ln = line[:6]
+        # 7e champ facultatif : orthographe phonétique pour la voix (sous-titres inchangés)
+        tts = line[6] if len(line) > 6 and line[6] else fr
         wav = os.path.join(tmp, f"{idx:02d}.wav")
         if voice_dir:
             src = os.path.join(voice_dir, f"{idx:02d}.mp3")
@@ -195,7 +198,7 @@ def main():
             durs.append(sf.info(wav).duration)
         else:
             style, speed, pitch = vs[who]
-            durs.append(synth(k, style, speed, pitch, fr if lang == "fr" else ln, wav, wav))
+            durs.append(synth(k, style, speed, pitch, tts if lang == "fr" else ln, wav, wav))
         clips.append(wav)
 
     # Piste audio : silence d'intro, répliques séparées par GAP, silence de fin.
@@ -237,7 +240,8 @@ def main():
     bg = imgs[LINES[0][1]]
     for fr_img in card(bg, title, ep, int(intro_s * FPS)):
         ff.stdin.write(fr_img.tobytes())
-    for (who, img, cx, eff, fr, ln), d in zip(LINES, durs):
+    for line, d in zip(LINES, durs):
+        who, img, cx, eff, fr, ln = line[:6]
         n = int(round((d + GAP) * FPS))
         for j, f in enumerate(shot_frames(imgs[img], cx, eff, n)):
             if eff == "noir" and j > n * 0.45:  # coupure de courant : l'image s'éteint
