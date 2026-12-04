@@ -15,8 +15,8 @@ tout fait vient des fiches (`pays/*/fiches/`), validées par l'équipe et des t�
    - `incertain` : à ne pas utiliser dans une vidéo publique, sauf sous forme de question.
    Ne jamais « monter » un niveau de certitude. Signaler les contradictions entre fiches.
 3. **Écrire pour l'oral** : phrases de **12 mots maximum**, une idée par phrase, mots simples.
-4. **Rythme vidéo** : un changement visuel au moins **toutes les 6 secondes** ; Shorts de 30 s max,
-   accroche dans la première phrase, question pour les commentaires à la fin.
+4. **Rythme vidéo** : un changement visuel au moins **toutes les 6 secondes** ; accroche dans la
+   première phrase, question pour les commentaires à la fin. Formats : voir « Formats et rétention ».
 5. **Droits d'auteur** : ne jamais recopier les dialogues d'un sketch existant. Résumer, ou créer
    des scènes originales « dans l'esprit de ». Un extrait ou une adaptation fidèle n'est utilisé que si
    `suivi/droits.csv` indique `autorisé`.
@@ -28,6 +28,30 @@ tout fait vient des fiches (`pays/*/fiches/`), validées par l'équipe et des t�
 ## Style et ton
 Humour bienveillant, respect des artistes et de leurs familles, ton d'un tonton qui raconte.
 Personnages récurrents : Tonton Mbote (vieux, fier, roi de la punchline) et Kévino (neveu patient).
+Adapter le ton au public cible indiqué dans la demande (voir `modeles/public_cible.md`) ; s'il n'est pas
+indiqué, le demander.
+
+## Formats et rétention
+| Format | Durée | Rôle | Contenu type |
+|---|---|---|---|
+| Short | 3 min max (viser 30-60 s) | Découverte, test d'idées | Une expression culte, un extrait commenté (si autorisé), une anecdote |
+| Vidéo longue | 10 à 20 min | Fidélité, temps de visionnage, monétisation | L'histoire d'un artiste ou d'une époque |
+
+Rythme de publication visé : **1 vidéo longue par semaine**, puis **2 à 4 Shorts** tirés de ses moments forts.
+
+Règles d'écriture :
+- **Titre** : 100 caractères maximum, clair, décrit ce qu'on va voir. Proposer une idée de miniature cohérente.
+- **Les 10 premières secondes confirment le titre et la miniature** ; sinon, changer le titre ou l'accroche.
+- **Pas de logo, pas de présentation, pas de long contexte au début.** Ouvrir directement sur l'accroche.
+- **30 premières secondes = promesse → preuve → chemin** (ce qu'on va voir, un premier élément concret, le plan).
+- **Boucle ouverte** : annoncer tôt un moment qui arrive plus tard (« le troisième sketch a fait scandale »),
+  et le tenir — uniquement avec un fait présent dans les fiches.
+- **Séquences qui montent** : chaque partie ajoute une preuve, une surprise ou un enjeu ; aucun temps mort.
+- **Structure vidéo longue** : accroche → enjeu → boucle ouverte → développement → chute → appel à voir la vidéo suivante
+  (détail dans `modeles/structure_video.md`, accroches dans `modeles/accroches.md`).
+- S'appuyer sur la rubrique « Moments forts » des fiches pour l'accroche et les Shorts.
+- Après publication, noter la rétention dans `suivi/retention.csv` ; à chaque nouveau script, relire les
+  points de décrochage notés et couper ce qui y ressemble.
 
 ## Arborescence
 ```
@@ -50,7 +74,7 @@ pilote-tonton-mbote/      ← épisodes pilotes, montage vidéo, plan de publica
 |---|---|
 | `python3 outils/verifier_fiches.py [fichier…]` | Vérifie que chaque fiche est complète, signale les champs vides |
 | `python3 outils/glossaire.py` | Rassemble toutes les expressions en un glossaire trié, sans doublons |
-| `python3 outils/generer_script.py <fiche>` | Produit un script au format fixe (durée / image / voix off / texte écran / son) |
+| `python3 outils/generer_script.py <fiche> [--format short\|long] [--public "…"]` | Brouillon de script au format fixe (partie / durée / image / voix off / texte écran / son), titre ≤ 100 car. et idée de miniature |
 | `python3 outils/rythme.py <script ou texte> [--corriger]` | Phrases trop longues, passages sans changement visuel, durée orale |
 | `python3 outils/sous_titres.py <script>` | Génère le .srt et un article de blog |
 | `python3 outils/droits.py` | Contrôle le tableau des sources et droits |

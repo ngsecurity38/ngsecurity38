@@ -27,6 +27,16 @@ Vérifier ensuite : python3 outils/verifier_fiches.py <ce fichier>
 ## Résumé
 <!-- Dans tes propres mots, jamais copié. De quoi ça parle, ressort comique, thèmes de société. -->
 
+## Moments forts
+<!-- Matière pour l'accroche et les Shorts. Chaque moment renvoie à une source et a un niveau de certitude.
+Ne jamais recopier un dialogue : décrire la scène. -->
+| Type | Moment | Certitude | Source |
+|---|---|---|---|
+| Phrase culte |  |  |  |
+| Scène la plus drôle |  |  |  |
+| Fait inattendu |  |  |  |
+| Anecdote de coulisses |  |  |  |
+
 ## Glossaire
 | Expression | Langue | Sens | Exemple | Certitude | Source |
 |---|---|---|---|---|---|

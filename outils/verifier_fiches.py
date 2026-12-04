@@ -53,6 +53,19 @@ def verifier(chemin):
         else:
             verifier_refs(c["Sources"], f"Certitude ligne {i}")
 
+    moments = [m for m in f["tables"].get("Moments forts", []) if m.get("Moment")]
+    if "Moments forts" not in f["sections"]:
+        alertes.append("rubrique « ## Moments forts » absente (utile pour l'accroche et les Shorts)")
+    elif not moments:
+        alertes.append("Moments forts : aucun moment renseigné (phrase culte, scène drôle, fait inattendu, coulisses)")
+    for i, m in enumerate(moments, 1):
+        if m.get("Certitude") and not normaliser_certitude(m["Certitude"]):
+            erreurs.append(f"Moments forts ligne {i} : certitude « {m['Certitude']} » invalide")
+        if not m.get("Certitude") or not m.get("Source"):
+            erreurs.append(f"Moments forts ligne {i} : certitude ou source manquante")
+        elif m.get("Source"):
+            verifier_refs(m["Source"], f"Moments forts ligne {i}")
+
     glossaire = f["tables"].get("Glossaire", [])
     if not glossaire:
         erreurs.append("Glossaire : aucune expression")

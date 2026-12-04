@@ -16,6 +16,14 @@ La troupe est décrite comme la plus populaire du théâtre congolais, portée a
 ## Résumé
 Pièces de théâtre populaire filmées, centrées sur la vie quotidienne à Kinshasa. Thèmes cités : famille, argent, jalousie, vie de tous les jours. Ressort comique : à compléter avec des témoins et par visionnage.
 
+## Moments forts
+| Type | Moment | Certitude | Source |
+|---|---|---|---|
+| Phrase culte |  |  |  |
+| Scène la plus drôle |  |  |  |
+| Fait inattendu |  |  |  |
+| Anecdote de coulisses |  |  |  |
+
 ## Glossaire
 | Expression | Langue | Sens | Exemple | Certitude | Source |
 |---|---|---|---|---|---|
