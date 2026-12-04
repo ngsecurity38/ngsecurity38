@@ -13,7 +13,7 @@ mais l'ancienne session gardait une connexion périmée (refusée). Nouvelle ses
 3. Envoyer les échantillons à l'utilisateur → il choisit la voix de Tonton Mbote (et de Kévino).
 4. Refaire l'ép. 3 `episode3/tonton_mbote_ep3.json` avec ces voix
    (`build/build_video.py`, dossier de voix 00.mp3…), vérifier par transcription VideoDB.
-5. Sortie ép. 3 : décalage proposé du 9 au 16 déc. — à confirmer ; rien n'est publié sans accord.
+5. Sortie ép. 3 : décalée au 16 déc. (accord du 4 déc.) ; rien n'est publié sans accord.
 
 ## Nettoyage
 - Connexions Composio ElevenLabs restées « en attente » (tonton-voix, tonton-voix-2) : à supprimer si inutiles.
