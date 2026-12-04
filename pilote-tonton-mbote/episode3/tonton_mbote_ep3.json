@@ -1,0 +1,151 @@
+{
+ "img_dir": "images",
+ "intro": false,
+ "title": {
+  "fr": [
+   "TONTON MBOTE",
+   "Mémoires de Tonton",
+   "Abonne-toi pour l'épisode 4 !"
+  ]
+ },
+ "personnages": {
+  "TJ": {
+   "nom": "TONTON (1984)",
+   "couleur": [
+    255,
+    170,
+    60
+   ],
+   "voix": {
+    "ff_siwis": 0.5,
+    "am_onyx": 0.5
+   },
+   "vitesse": 1.02,
+   "hauteur": 0.97
+  },
+  "V": {
+   "nom": "LA VOISINE",
+   "couleur": [
+    255,
+    120,
+    200
+   ],
+   "voix": {
+    "ff_siwis": 1.0
+   },
+   "vitesse": 1.05,
+   "hauteur": 1.0
+  },
+  "VO": {
+   "nom": "LE VOISIN",
+   "couleur": [
+    120,
+    220,
+    120
+   ],
+   "voix": {
+    "ff_siwis": 0.5,
+    "am_michael": 0.5
+   },
+   "vitesse": 1.0,
+   "hauteur": 0.95
+  },
+  "F": {
+   "nom": "TOUT LE QUARTIER",
+   "couleur": [
+    90,
+    220,
+    255
+   ],
+   "foule": [
+    {
+     "ff_siwis": 1.0
+    },
+    {
+     "ff_siwis": 0.5,
+     "am_onyx": 0.5
+    },
+    {
+     "ff_siwis": 0.5,
+     "am_puck": 0.5
+    }
+   ],
+   "vitesse": 1.1,
+   "hauteur": 1.0
+  }
+ },
+ "lines": [
+  [
+   "T",
+   "s1_tonton_raconte.jpg",
+   272,
+   "zoom",
+   "Une télé couleur ? Plus rare qu'un taxi qui démarre du premier coup !",
+   ""
+  ],
+  [
+   "TJ",
+   "s2_deballage.jpg",
+   176,
+   "zoom",
+   "Mama ! Papa ! La télé est arrivée… et elle est en couleur !",
+   ""
+  ],
+  [
+   "V",
+   "s3_foule.jpg",
+   100,
+   "zoom",
+   "Mbote Tonton ! On vient juste regarder un tout petit peu.",
+   ""
+  ],
+  [
+   "TJ",
+   "s2_deballage.jpg",
+   200,
+   "shake",
+   "Un tout petit peu ? Il y a des gens que je ne connais pas !",
+   ""
+  ],
+  [
+   "VO",
+   "s3_foule.jpg",
+   480,
+   "shake",
+   "Eh Nzambe ! C'est ça, la couleur ? Tout est gris !",
+   ""
+  ],
+  [
+   "F",
+   "s4_toit.jpg",
+   344,
+   "shake",
+   "À gauche ! Non, à droite ! Plus haut !",
+   ""
+  ],
+  [
+   "TJ",
+   "s4_toit.jpg",
+   344,
+   "noir",
+   "Voilà ! Ça marche !",
+   ""
+  ],
+  [
+   "T",
+   "s1_tonton_raconte.jpg",
+   272,
+   "punch",
+   "Ce soir-là, on n'a rien vu. Mais tout le quartier a dormi chez moi !",
+   ""
+  ],
+  [
+   "T",
+   "s1_tonton_raconte.jpg",
+   272,
+   "zoom",
+   "Et chez toi, qui avait la première télé du quartier ? Dis-le en commentaire !",
+   ""
+  ]
+ ]
+}

@@ -59,17 +59,40 @@ TITLE = {"fr": ("TONTON MBOTE", "Épisode 1 : Le smartphone", "Abonne-toi pour l
          "ln": ("TONTON MBOTE", "Épisode 1 : Smartphone", "Abonne-toi mpo na épisode 2 !")}
 
 
+# Voix Kokoro par personnage : mélange de timbres {voix: poids}, vitesse, hauteur.
+# "foule" : liste de voix superposées avec un léger décalage.
+VOICE_SPECS = {
+    "T": {"voix": {"ff_siwis": 0.45, "am_onyx": 0.55}, "vitesse": 0.92, "hauteur": 0.88},
+    "K": {"voix": {"ff_siwis": 0.55, "am_puck": 0.45}, "vitesse": 1.08, "hauteur": 1.0},
+}
+INTRO = True
+
+
 def voices(k):
-    """Voix « mélangées » : timbre masculin + phonétique française."""
-    fr = k.get_voice_style("ff_siwis")
-    tonton = 0.45 * fr + 0.55 * k.get_voice_style("am_onyx")
-    kevino = 0.55 * fr + 0.45 * k.get_voice_style("am_puck")
-    # (style, vitesse, facteur de hauteur appliqué ensuite)
-    return {"T": (tonton, 0.92, 0.88), "K": (kevino, 1.08, 1.0)}
+    """Construit (style(s), vitesse, hauteur) pour chaque personnage."""
+    def melange(poids):
+        return sum(w * k.get_voice_style(v) for v, w in poids.items())
+    out = {}
+    for code, spec in VOICE_SPECS.items():
+        if "foule" in spec:
+            styles = [melange(p) for p in spec["foule"]]
+        else:
+            styles = melange(spec["voix"])
+        out[code] = (styles, spec.get("vitesse", 1.0), spec.get("hauteur", 1.0))
+    return out
 
 
 def synth(k, style, speed, pitch, text, path, tmp):
-    audio, sr = k.create(text, voice=style, speed=speed, lang="fr-fr")
+    if isinstance(style, list):  # foule : plusieurs voix superposées
+        pistes = []
+        for i, st in enumerate(style):
+            a, sr = k.create(text, voice=st, speed=speed * (0.95 + 0.05 * i), lang="fr-fr")
+            pistes.append(np.concatenate([np.zeros(int(sr * 0.12 * i)), a]))
+        audio = np.zeros(max(len(x) for x in pistes))
+        for x in pistes:
+            audio[:len(x)] += x / len(pistes) * 1.6
+    else:
+        audio, sr = k.create(text, voice=style, speed=speed, lang="fr-fr")
     raw = tmp + ".raw.wav"
     sf.write(raw, audio, sr)
     af = f"rubberband=pitch={pitch}," if pitch != 1.0 else ""
@@ -133,9 +156,13 @@ def load_episode(path):
     """Fichier JSON d'épisode : {"img_dir", "title": {lang: [titre, sous-titre, fin]},
     "lines": [[perso, image, centre_x_sur_768, effet, texte_fr, texte_ln], ...]}"""
     import json
-    global LINES, TITLE, IMG_DIR
+    global LINES, TITLE, IMG_DIR, INTRO
     ep = json.load(open(path))
     LINES = [tuple(l) for l in ep["lines"]]
+    INTRO = ep.get("intro", True)  # False : pas d'écran titre (règle CLAUDE.md)
+    for code, p in ep.get("personnages", {}).items():
+        NAMES[code] = (p["nom"], tuple(p["couleur"]))
+        VOICE_SPECS[code] = {key: p[key] for key in ("voix", "foule", "vitesse", "hauteur") if key in p}
     TITLE = {k: tuple(v) for k, v in ep["title"].items()}
     IMG_DIR = os.path.join(os.path.dirname(os.path.abspath(path)), ep.get("img_dir", "images"))
 
@@ -156,7 +183,7 @@ def main():
     voice_dir = sys.argv[4] if len(sys.argv) > 4 else None
 
     title, ep, outro = TITLE[lang]
-    intro_s, outro_s = 2.0, 2.5
+    intro_s, outro_s = (2.0 if INTRO else 0.0), 2.5
     clips, durs = [], []
     for idx, (who, img, cx, eff, fr, ln) in enumerate(LINES):
         wav = os.path.join(tmp, f"{idx:02d}.wav")
@@ -177,8 +204,9 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                     "anullsrc=r=44100:cl=mono", "-t", str(GAP), sil], check=True)
     intro_sil = os.path.join(tmp, "intro.wav")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-                    "anullsrc=r=44100:cl=mono", "-t", str(intro_s), intro_sil], check=True)
+    if intro_s:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                        "anullsrc=r=44100:cl=mono", "-t", str(intro_s), intro_sil], check=True)
     outro_sil = os.path.join(tmp, "outro.wav")
     # « Ba-dum-tss » synthétisé après la chute.
     hit = "sin(2*PI*{f}*t)*exp(-{d}*t)"
@@ -188,7 +216,8 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                     f"aevalsrc='{expr}':s=44100:d={outro_s}", "-ac", "1", outro_sil], check=True)
     with open(concat, "w") as fh:
-        fh.write(f"file '{intro_sil}'\n")
+        if intro_s:
+            fh.write(f"file '{intro_sil}'\n")
         for c in clips:
             fh.write(f"file '{c}'\nfile '{sil}'\n")
         fh.write(f"file '{outro_sil}'\n")
@@ -210,7 +239,9 @@ def main():
         ff.stdin.write(fr_img.tobytes())
     for (who, img, cx, eff, fr, ln), d in zip(LINES, durs):
         n = int(round((d + GAP) * FPS))
-        for f in shot_frames(imgs[img], cx, eff, n):
+        for j, f in enumerate(shot_frames(imgs[img], cx, eff, n)):
+            if eff == "noir" and j > n * 0.45:  # coupure de courant : l'image s'éteint
+                f = Image.blend(f, Image.new("RGB", f.size), min(1.0, (j - n * 0.45) / 4))
             subtitle(f, who, fr if lang == "fr" else ln)
             ff.stdin.write(f.tobytes())
     for fr_img in card(bg, title, outro, int(outro_s * FPS) + FPS):
