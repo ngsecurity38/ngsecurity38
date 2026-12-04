@@ -43,3 +43,21 @@ Indicateurs (via KreatoAI get_analytics / vidIQ) : vues, taux de visionnage comp
 4. Tonton Mbote et le paiement par mobile money
 5. Tonton Mbote et l'assistant vocal
 6. Tonton Mbote fait une visioconférence avec le village
+
+## Calendrier validé le 4 décembre 2026 (sorties à 18h30, heure de Paris)
+| Date | Étape | Statut |
+|---|---|---|
+| 15 nov. | Ép. 1 « Le smartphone » | publié |
+| 22 nov. | Ép. 2 « Le GPS » | publié |
+| Dim. 6 déc. 18h | Bilan semaine 3 | rappel programmé |
+| Lun. 8 déc. 18h | Préparation ép. 3 « La première télé couleur » (choix des voix A/B) | rappel programmé |
+| Mer. 9 déc. | Sortie ép. 3 (ou décalage au 16 déc.) | après accord |
+| Mar. 15 déc. 10h | Voix vidIQ ép. 4 et 5 + montage | rappel programmé |
+| Mar. 15 déc. 18h | Présentation ép. 4 « La griffe empruntée » | rappel programmé |
+| Mer. 16 déc. | Sortie ép. 4 | après accord |
+| Dim. 20 déc. 18h | Bilan | rappel programmé |
+| Lun. 22 déc. 18h | Présentation ép. 5 « Le théâtre du jeudi soir » + point fiche Salongo | rappel programmé |
+| Mer. 23 déc. | Sortie ép. 5 | après accord |
+| Lun. 4 janv. 18h | 1re vidéo longue « Il était une fois le Groupe Salongo » + 2-4 Shorts (si fiche complète) | rappel programmé |
+
+Rien n'est publié sans accord explicite : le connecteur YouTube publie au moment de l'envoi.
