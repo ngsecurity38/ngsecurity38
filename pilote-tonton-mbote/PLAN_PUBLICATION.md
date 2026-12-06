@@ -62,3 +62,12 @@ Indicateurs (via KreatoAI get_analytics / vidIQ) : vues, taux de visionnage comp
 | Lun. 4 janv. 18h | 1re vidéo longue « Il était une fois le Groupe Salongo » + 2-4 Shorts (si fiche complète) | rappel programmé |
 
 Rien n'est publié sans accord explicite : le connecteur YouTube publie au moment de l'envoi.
+
+## Bilan J21 — 6 déc. 2026
+| | J14 | J21 | Évolution |
+|---|---|---|---|
+| Ép. 1 (zWgZuZ1TuSI) | 153 vues / 9 likes | 154 vues / 9 likes | +1 vue |
+| Ép. 2 (NYBN9VrjWJI) | 144 vues / 2 likes | 147 vues / 2 likes | +3 vues |
+| Chaîne | 297 vues / 2 abonnés | 301 vues / 2 abonnés | +4 vues |
+Commentaires : 0. Chaîne toujours nommée « Ezech Vm ».
+Décision (règle < 200 vues) : accroche dès la 1re seconde, Shorts < 25 s, voix de meilleure qualité (ElevenLabs), renommer la chaîne « Tonton Mbote », tester une version lingala (voix d'un locuteur natif).
